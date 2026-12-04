@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberScut - Quiz: Cum eviți cyberbullying-ul</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <aside id="bara-laterala">
+    <a href="index.html" id="logo" aria-label="CyberScut">
+      <svg viewBox="0 0 48 56" width="44" height="52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 2 L44 10 V28 C44 40 35 49 24 54 C13 49 4 40 4 28 V10 Z" fill="#000"/>
+        <circle cx="24" cy="24" r="6" fill="#fff"/>
+        <rect x="21.5" y="26" width="5" height="12" rx="2" fill="#fff"/>
+      </svg>
+      <span>CyberScut</span>
+    </a>
+
+    <nav id="meniu">
+      <ul>
+        <li><a href="index.html">Acasa</a></li>
+      </ul>
+      <h2>Învățare</h2>
+      <ul>
+        <li><a href="despre-proiect.html">Despre proiect</a></li>
+        <li><a href="fake-news.html">Cum recunoști fake news-ul</a></li>
+        <li><a href="glosar.html">Glosar</a></li>
+      </ul>
+      <h2>Interactiv</h2>
+      <ul>
+        <li><a href="quiz.html" class="activ">Quiz</a></li>
+        <li><a href="joc.html">Joc</a></li>
+        <li><a href="verifica-stire.html">Verifică o știre</a></li>
+      </ul>
+      <h2>Securitate</h2>
+      <ul>
+        <li><a href="phishing.html">Phishing și escrocherii</a></li>
+        <li><a href="parole.html">Parole și conturi</a></li>
+        <li><a href="protectia-copiilor.html">Protecția copiilor online</a></li>
+      </ul>
+      <h2>Resurse</h2>
+      <ul>
+        <li><a href="surse.html">Surse de încredere</a></li>
+        <li><a href="raporteaza.html">Raportează</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="principal">
+
+    <div id="titlu">
+      <h1>Quiz: Cum eviți cyberbullying-ul</h1>
+    </div>
+
+    <div id="quiz">
+      <div id="progres"></div>
+      <h2 id="intrebare"></h2>
+      <div id="optiuni"></div>
+      <div id="explicatie" hidden></div>
+      <button id="urmatoarea" hidden>Următoarea întrebare</button>
+
+      <div id="rezultat" hidden>
+        <h2>Rezultat</h2>
+        <p id="scor-final"></p>
+        <p id="mesaj-final"></p>
+        <button id="reia">Reia testul</button>
+      </div>
+    </div>
+
+    <script>
+      const intrebari = [
+        {
+          text: "Un coleg postează o poză jenantă cu altcineva și spune că „e doar o glumă”. Ce este corect să faci?",
+          optiuni: [
+            "Dau like și o redistribui, dacă toți râd, nu e nimic rău.",
+            "Nu o distribui și nu reacționezi pozitiv, pentru că o glumă care rănește pe cineva nu mai este glumă.",
+            "O distribui, dar fără să scriu numele persoanei din poză.",
+            "O las o oră și apoi o șterg, ca să nu se supere nimeni."
+          ],
+          corect: 1,
+          explicatie: "O glumă este amuzantă pentru toți cei implicați. Dacă persoana din poză se simte umilită, este cyberbullying, chiar dacă nu a fost intenționat. Cu un pic de empatie te întrebi: „Cum m-aș simți eu în locul lui?”"
+        },
+        {
+          text: "Primești un mesaj răutăcios despre un coleg, trimis într-un grup. Ce faci?",
+          optiuni: [
+            "Îl trimit mai departe, ca să afle și ceilalți.",
+            "Răspund cu o insultă, ca să se învețe minte autorul.",
+            "Nu îl distribui, salvez dovada (captură de ecran) și anunț un adult de încredere.",
+            "Ignor mesajul și mă prefac că nu l-am văzut."
+          ],
+          corect: 2,
+          explicatie: "Fiecare redirecționare face răul să se răspândească și să ajungă la mai mulți oameni. Răspunsul cu insulte întreține conflictul. Capturile de ecran sunt dovezi, iar un adult (părinte, profesor, consilier) te poate ajuta să oprești situația."
+        },
+        {
+          text: "Ești foarte supărat pe cineva și simți că ai vrea să scrii ceva urât despre el online. Care este cea mai bună variantă?",
+          optiuni: [
+            "Scriu mesajul de pe un cont fals, ca să nu știe nimeni că sunt eu.",
+            "Scriu mesajul și îl șterg repede, ca să nu-l apuce nimeni.",
+            "Postez imediat, pentru că mă simt mai ușurat.",
+            "Mă opresc, aștept să mă calmez și vorbesc cu cineva de încredere sau cu persoana respectivă față în față."
+          ],
+          corect: 3,
+          explicatie: "Cuvintele scrise în furie rămân, iar altcineva poate face o captură de ecran în câteva secunde. Dacă te oprești și respiri, ai timp să te gândești la ce vrei să spui de fapt. Dacă ești supărat, e bine să vorbești direct sau cu un prieten, nu să rănești public."
+        },
+        {
+          text: "Un prieten spune: „Online sunt anonim, deci nu are consecințe ce scriu.” Este adevărat?",
+          optiuni: [
+            "Da, dacă folosești un cont fals nu se întâmplă nimic.",
+            "Nu, anonimatul nu schimbă faptul că rănești o persoană reală, iar ce scrii online lasă urme.",
+            "Da, dacă mesajul se șterge după câteva secunde.",
+            "Doar dacă ești adult, copiii nu pot fi trași la răspundere."
+          ],
+          corect: 1,
+          explicatie: "Anonimatul nu elimină răul: persoana care primește mesajul suferă la fel. În plus, mesajele pot fi salvate, iar conturile false pot fi identificate. Nu se pune doar problema de a fi „prins”, ci de a nu face rău altcuiva."
+        },
+        {
+          text: "Vezi că un coleg este luat în derâdere de mai mulți colegi într-un grup online. Ce faci?",
+          optiuni: [
+            "Mă alătur, ca să nu devin eu următoarea țintă.",
+            "Nu fac nimic, pentru că nu e problema mea.",
+            "Nu mă alătur, îi scriu persoanei vizate că nu e singură, raportez conținutul și spun unui adult.",
+            "Râd, dar fără să scriu nimic, ca să nu fiu implicat."
+          ],
+          corect: 2,
+          explicatie: "Cel care privește („martorul”) are o putere mare. Dacă nu te alături, persoana vizată se simte mai puțin singură, iar agresorii pierd susținerea. Un mesaj de sprijin și o raportare pot schimba mult. Tăcerea și râsul susțin agresiunea."
+        }
+      ];
+
+      const progres = document.getElementById("progres");
+      const elIntrebare = document.getElementById("intrebare");
+      const elOptiuni = document.getElementById("optiuni");
+      const elExplicatie = document.getElementById("explicatie");
+      const butonUrmatoarea = document.getElementById("urmatoarea");
+      const elRezultat = document.getElementById("rezultat");
+      const butonReia = document.getElementById("reia");
+
+      let index = 0;
+      let scor = 0;
+      let raspuns = false;
+
+      function afiseaza() {
+        const q = intrebari[index];
+        raspuns = false;
+        progres.textContent = "Întrebarea " + (index + 1) + " din " + intrebari.length;
+        elIntrebare.textContent = q.text;
+        elExplicatie.hidden = true;
+        butonUrmatoarea.hidden = true;
+        elOptiuni.innerHTML = "";
+
+        q.optiuni.forEach(function (text, i) {
+          const b = document.createElement("button");
+          b.className = "optiune";
+          b.type = "button";
+          b.textContent = String.fromCharCode(65 + i) + ". " + text;
+          b.addEventListener("click", function () { alege(i); });
+          elOptiuni.appendChild(b);
+        });
+      }
+
+      function alege(i) {
+        if (raspuns) return;
+        raspuns = true;
+        const q = intrebari[index];
+        const butoane = elOptiuni.querySelectorAll(".optiune");
+
+        butoane.forEach(function (b, j) {
+          b.disabled = true;
+          if (j === q.corect) {
+            b.classList.add("corect");
+            b.textContent = "✓ " + b.textContent;
+          } else if (j === i) {
+            b.classList.add("gresit");
+            b.textContent = "✗ " + b.textContent;
+          }
+        });
+
+        if (i === q.corect) scor++;
+
+        elExplicatie.textContent = (i === q.corect ? "Corect! " : "Nu chiar. ") + q.explicatie;
+        elExplicatie.hidden = false;
+        butonUrmatoarea.textContent = index === intrebari.length - 1 ? "Vezi rezultatul" : "Următoarea întrebare";
+        butonUrmatoarea.hidden = false;
+      }
+
+      function arataRezultat() {
+        progres.textContent = "";
+        elIntrebare.textContent = "";
+        elOptiuni.innerHTML = "";
+        elExplicatie.hidden = true;
+        butonUrmatoarea.hidden = true;
+        document.getElementById("scor-final").textContent =
+          "Ai răspuns corect la " + scor + " din " + intrebari.length + " întrebări.";
+
+        let mesaj;
+        if (scor === intrebari.length) {
+          mesaj = "Felicitări! Știi cum să te porți responsabil online și poți să-i ajuți și pe alții să facă la fel.";
+        } else if (scor >= 3) {
+          mesaj = "Foarte bine! Mai citește explicațiile la întrebările greșite și reia testul.";
+        } else {
+          mesaj = "E un început. Reia testul și citește cu atenție explicațiile: un singur mesaj poate răni mult o persoană. Gândește-te înainte să scrii sau să distribui.";
+        }
+        document.getElementById("mesaj-final").textContent = mesaj;
+        elRezultat.hidden = false;
+      }
+
+      butonUrmatoarea.addEventListener("click", function () {
+        if (index < intrebari.length - 1) {
+          index++;
+          afiseaza();
+        } else {
+          arataRezultat();
+        }
+      });
+
+      butonReia.addEventListener("click", function () {
+        index = 0;
+        scor = 0;
+        elRezultat.hidden = true;
+        afiseaza();
+      });
+
+      afiseaza();
+    </script>
+
+  </main>
+
+</body>
+</html>
