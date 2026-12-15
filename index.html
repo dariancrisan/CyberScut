@@ -57,13 +57,560 @@
     </div>
 
     <div id="bara-cautare">
-      <input type="search" id="cautare" placeholder="Caută...">
-      <button id="buton-cautare">Caută</button>
+      <input type="search" id="cautare" placeholder="Lipește un link sau scrie titlul unei știri" aria-label="Link sau titlu de știre de verificat" autocomplete="off">
+      <button id="buton-cautare" type="button">Verifică</button>
     </div>
 
     <div id="continut">
-      <!-- aici va sta ilustrația sau mascota -->
+      <p>Ai primit un link pe WhatsApp, pe e-mail sau pe rețele sociale? Lipește-l mai sus și îți spunem dacă site-ul este sigur și dacă informația merită crezută.</p>
+      <div class="exemple">
+        <span>Încearcă un exemplu:</span>
+        <button type="button" data-exemplu="https://www.dnsc.ro/citeste/sfaturi-de-securitate">Link obișnuit</button>
+        <button type="button" data-exemplu="https://bit.ly/3AbCdEf">Link scurtat</button>
+        <button type="button" data-exemplu="http://paypa1-verificare-cont.top/login/parola">Link suspect</button>
+      </div>
     </div>
+
+    <div id="rezultat-link" tabindex="-1" aria-live="polite" hidden></div>
+
+    <section class="sectiune">
+      <h2>Cum folosești verificatorul</h2>
+      <ol class="pasi">
+        <li>
+          <div>
+            <strong>Copiază linkul.</strong>
+            Pe telefon ții apăsat pe link și alegi „Copiază”. Pe calculator dai click dreapta pe link și alegi „Copiază adresa linkului”. Nu deschide linkul dacă nu ești sigur.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Lipește-l în bara de sus și apasă „Verifică”.</strong>
+            Dacă nu ai un link, poți scrie titlul unei știri și îți arătăm unde o poți verifica.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Citește rezultatul.</strong>
+            Vezi ce semne de alarmă am găsit, ce înseamnă și ce poți face mai departe.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sectiune">
+      <h2>Ce verificăm</h2>
+      <div class="doua-coloane">
+        <div class="coloana">
+          <h3>Siguranța site-ului</h3>
+          <p>Pentru calculatorul sau telefonul tău:</p>
+          <ul>
+            <li>dacă adresa folosește conexiune criptată (HTTPS);</li>
+            <li>dacă imită numele unei bănci, al unui curier sau al unei rețele sociale;</li>
+            <li>dacă este o adresă scurtată sau are cifre în loc de nume;</li>
+            <li>dacă duce spre descărcarea unui fișier periculos;</li>
+            <li>dacă folosește cuvinte tipice escrocheriilor, precum „premiu”, „cont blocat” sau „verifică parola”.</li>
+          </ul>
+        </div>
+        <div class="coloana">
+          <h3>Corectitudinea informației</h3>
+          <p>Pentru ca să nu crezi și să nu trimiți mai departe o știre falsă:</p>
+          <ul>
+            <li>ce fel de sursă este (instituție, presă, blog sau rețea socială);</li>
+            <li>dacă titlul din adresă pare făcut să șocheze;</li>
+            <li>îți dăm legături către site-uri de fact-checking;</li>
+            <li>îți arătăm pașii prin care poți confirma știrea singur.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectiune">
+      <h2>Cum citești rezultatul</h2>
+      <div class="legenda">
+        <div class="verdict mic sigur">
+          <strong>Nu am găsit semnale de alarmă</strong>
+          <span>Adresa arată obișnuit. Rămâi atent la conținutul paginii.</span>
+        </div>
+        <div class="verdict mic atentie">
+          <strong>Fii atent</strong>
+          <span>Există semne de întrebare. Nu introduce parole, date personale sau date de card.</span>
+        </div>
+        <div class="verdict mic pericol">
+          <strong>Posibil periculos</strong>
+          <span>Nu deschide linkul. Șterge mesajul și, dacă este cazul, raportează-l.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectiune">
+      <h2>Ce trebuie să știi</h2>
+      <ul>
+        <li>Adresa este analizată chiar în browserul tău, iar linkul nu este trimis către noi. Butoanele către servicii externe (Google, VirusTotal) deschid alte site-uri și le trimit adresa.</li>
+        <li>Niciun verificator nu este perfect. Un site nou poate fi periculos fără să aibă semne în adresă. Dacă ai dubii, nu intra pe el.</li>
+        <li>Nu putem citi textul unei pagini, așa că nu putem spune singuri dacă o informație este adevărată. Pentru asta primești surse și pași de verificare.</li>
+        <li>Ai primit ceva suspect? Mergi la pagina <a href="raporteaza.html">Raportează</a>.</li>
+      </ul>
+    </section>
+
+    <section class="sectiune">
+      <h2>Continuă să înveți</h2>
+      <ul class="linkuri-invatare">
+        <li><a href="fake-news.html">Cum recunoști fake news-ul</a></li>
+        <li><a href="phishing.html">Phishing și escrocherii</a></li>
+        <li><a href="parole.html">Parole și conturi</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="joc.html">Joc</a></li>
+        <li><a href="glosar.html">Glosar</a></li>
+      </ul>
+    </section>
+
+    <script>
+      /* ====== Liste folosite la verificare ====== */
+
+      const SCURTATOARE = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "cutt.ly", "rb.gy", "shorturl.at", "t.ly", "tiny.cc", "buff.ly", "lnkd.in", "bit.do", "s.id", "rebrand.ly", "v.gd"];
+
+      const TLD_RISCANT = ["zip", "mov", "top", "xyz", "click", "gq", "tk", "ml", "cf", "ga", "work", "country", "kim", "loan", "men", "icu", "buzz", "rest", "monster", "cyou", "sbs"];
+
+      // nume de firme și site-urile lor oficiale
+      const BRANDURI = {
+        paypal: ["paypal.com"],
+        google: ["google.com", "google.ro", "gmail.com", "youtube.com", "goo.gl"],
+        facebook: ["facebook.com", "fb.com", "fb.me"],
+        instagram: ["instagram.com"],
+        microsoft: ["microsoft.com", "live.com", "outlook.com", "office.com"],
+        apple: ["apple.com", "icloud.com"],
+        amazon: ["amazon.com", "amazon.de", "amazon.co.uk", "amazon.fr", "amazon.it", "amazon.es", "amazonaws.com"],
+        netflix: ["netflix.com"],
+        whatsapp: ["whatsapp.com", "whatsapp.net", "wa.me"],
+        tiktok: ["tiktok.com"],
+        revolut: ["revolut.com"],
+        raiffeisen: ["raiffeisen.ro"],
+        bancatransilvania: ["bancatransilvania.ro", "bt24.ro"],
+        bcr: ["bcr.ro"],
+        brd: ["brd.ro"],
+        emag: ["emag.ro"],
+        olx: ["olx.ro"],
+        anaf: ["anaf.ro", "mfinante.gov.ro"],
+        fancourier: ["fancourier.ro"],
+        cargus: ["cargus.ro"],
+        dhl: ["dhl.com"]
+      };
+
+      // cuvinte care apar des în mesajele de escrocherie
+      const CUVINTE_ESCROCHERIE = ["login", "signin", "verify", "verifica", "verificare", "account", "cont", "update", "actualizeaza", "secure", "securizare", "confirm", "confirma", "parola", "password", "banca", "bank", "card", "castig", "castigator", "premiu", "cadou", "gratis", "free", "bonus", "claim", "wallet", "suspend", "suspendat", "colet", "taxa", "factura", "urgent", "blocat", "unlock"];
+
+      // cuvinte din titluri făcute să șocheze
+      const CUVINTE_SOC = ["soc", "socant", "incredibil", "miracol", "secret", "secretul", "ascuns", "ascunsa", "bomba", "viral", "revoltator", "halucinant", "scandal", "exclusiv", "interzis", "cenzurat", "cenzurata", "conspiratie", "crezi", "medicii", "doctorii"];
+
+      const SURSE_CUNOSCUTE = ["gov.ro", "edu.ro", "gov", "edu", "europa.eu", "who.int", "un.org", "agerpres.ro", "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "factual.ro", "veridica.ro", "dnsc.ro", "anaf.ro", "bnr.ro", "insse.ro", "politiaromana.ro"];
+
+      const PLATFORME = ["blogspot.com", "wordpress.com", "wixsite.com", "weebly.com", "substack.com", "medium.com", "tumblr.com", "facebook.com", "instagram.com", "tiktok.com", "x.com", "twitter.com", "t.me", "telegram.me", "youtube.com", "youtu.be", "reddit.com"];
+
+      const EXTENSII_PERICULOASE = ["exe", "apk", "msi", "scr", "bat", "cmd", "jar", "vbs", "ps1", "dmg", "pkg"];
+      const EXTENSII_ATENTIE = ["zip", "rar", "7z", "iso", "docm", "xlsm"];
+
+      const PARAMETRI_REDIRECTIONARE = /^(url|redirect|redirect_uri|redirect_url|next|goto|return|returnurl|dest|destination|continue|link|target)$/i;
+
+      const ORDINE_NIVEL = { pericol: 0, atentie: 1, info: 2, ok: 3 };
+
+      /* ====== Funcții ajutătoare ====== */
+
+      function faraDiacritice(text) {
+        return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
+      function esteDomeniu(host, domeniu) {
+        return host === domeniu || host.endsWith("." + domeniu);
+      }
+
+      function inLista(host, lista) {
+        return lista.some(function (d) { return esteDomeniu(host, d); });
+      }
+
+      function adauga(lista, nivel, titlu, detaliu) {
+        lista.push({ nivel: nivel, titlu: titlu, detaliu: detaliu });
+      }
+
+      function cuvinteDin(text) {
+        return faraDiacritice(text).split(/[^a-z0-9]+/).filter(Boolean);
+      }
+
+      function titluDinUrl(url) {
+        const parti = url.pathname.split("/").filter(Boolean);
+        let s = parti.length ? parti[parti.length - 1] : "";
+        try { s = decodeURIComponent(s); } catch (e) { /* lăsăm textul așa cum este */ }
+        s = s.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[-_+]+/g, " ").replace(/\d{5,}/g, "").trim();
+        return s.length >= 8 ? s : url.hostname.replace(/^www\./, "");
+      }
+
+      // Decide dacă ce a scris omul este un link. Returnează null dacă este doar text.
+      function recunoasteLink(t) {
+        if (/\s/.test(t)) return null;
+        if (/^(javascript|data|vbscript|file|blob):/i.test(t)) return { raw: t, faraProtocol: false };
+        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(t)) return { raw: t, faraProtocol: false };
+        if (/^(\d{1,3}\.){3}\d{1,3}(:\d+)?([\/?#].*)?$/.test(t)) return { raw: "https://" + t, faraProtocol: true };
+        if (/^([^\s\/?#:@]+\.)+[^\s\/?#:@.]{2,}(:\d+)?([\/?#].*)?$/i.test(t)) return { raw: "https://" + t, faraProtocol: true };
+        return null;
+      }
+
+      /* ====== Analiza unui link (nu atinge pagina, doar calculează) ====== */
+
+      function analizeaza(l) {
+        const sec = [];
+        const inf = [];
+
+        if (/^(javascript|data|vbscript|file|blob):/i.test(l.raw)) {
+          adauga(sec, "pericol", "Linkul nu duce la un site", "Acest tip de link poate rula cod sau deschide fișiere pe dispozitivul tău. Nu îl deschide.");
+          return { tip: "link", adresa: l.raw.slice(0, 200), nivel: "pericol", securitate: sec, informatie: [], titlu: "", host: "" };
+        }
+
+        let url;
+        try {
+          url = new URL(l.raw);
+        } catch (e) {
+          return { tip: "invalid" };
+        }
+
+        const host = url.hostname.toLowerCase().replace(/\.$/, "");
+        const etichete = host.split(".");
+        const tld = etichete[etichete.length - 1];
+        const esteIPv4 = /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
+        const esteIPv6 = host.charAt(0) === "[";
+
+        // 1. Protocol
+        if (l.faraProtocol) {
+          adauga(inf, "info", "Nu ai scris http:// sau https://", "Am presupus https:// ca să putem analiza adresa.");
+        } else if (url.protocol === "https:") {
+          adauga(sec, "ok", "Conexiune criptată (HTTPS)", "Datele dintre tine și site nu pot fi citite de alții. Atenție: și site-urile false pot avea HTTPS, deci asta nu înseamnă că site-ul este de încredere.");
+        } else if (url.protocol === "http:") {
+          adauga(sec, "atentie", "Conexiune necriptată (HTTP)", "Orice scrii pe acest site (parole, date personale) poate fi interceptat. Site-urile serioase folosesc HTTPS.");
+        } else {
+          adauga(sec, "atentie", "Tip de link neobișnuit (" + url.protocol + ")", "Linkurile obișnuite încep cu http:// sau https://.");
+        }
+
+        // 2. Adresă numerică în loc de nume
+        if (esteIPv4 || esteIPv6) {
+          adauga(sec, "pericol", "Adresa este formată din cifre, nu dintr-un nume", "Site-urile reale au un nume (ex. exemplu.ro). Adresele numerice sunt folosite des pentru a ascunde cine este în spatele site-ului.");
+        }
+
+        // 3. Nume de utilizator în adresă (truc cu @)
+        if (url.username || url.password) {
+          adauga(sec, "pericol", "Adresa conține semnul @ înainte de numele site-ului", "Tot ce se află înaintea lui @ este ignorat. Site-ul real este „" + host + "”, nu ce pare la început.");
+        }
+
+        // 4. Litere care imită alte litere
+        if (host.indexOf("xn--") !== -1) {
+          adauga(sec, "atentie", "Adresa conține litere speciale", "Unele litere din alte alfabete arată identic cu cele latine și sunt folosite pentru a imita un site cunoscut.");
+        }
+
+        // 5. Adrese scurtate
+        if (inLista(host, SCURTATOARE)) {
+          adauga(sec, "atentie", "Link scurtat", "Nu poți vedea unde duce de fapt. Dacă ai acces, cere linkul complet sau folosește un serviciu care arată destinația înainte să deschizi.");
+        }
+
+        // 6. Terminații riscante
+        if (!esteIPv4 && !esteIPv6 && TLD_RISCANT.indexOf(tld) !== -1) {
+          adauga(sec, "atentie", "Terminație des întâlnită în escrocherii (." + tld + ")", "Nu înseamnă automat că site-ul este rău, dar astfel de terminații sunt ieftine și foarte folosite pentru site-uri false.");
+        }
+
+        // 7. Adresă încărcată
+        const cratime = (host.match(/-/g) || []).length;
+        if (etichete.length >= 5 || cratime >= 3) {
+          adauga(sec, "atentie", "Adresă încărcată", "Multe puncte sau cratime într-un nume de site apar des când cineva încearcă să semene cu un site cunoscut.");
+        }
+
+        // 8. Imitarea unei firme cunoscute
+        let brandGasit = "";
+        if (!esteIPv4 && !esteIPv6) {
+          const tokeni = host.split(/[.\-]/).filter(Boolean);
+          for (const brand in BRANDURI) {
+            if (inLista(host, BRANDURI[brand])) continue;
+            const lung = brand.length >= 6;
+            const potrivit = tokeni.some(function (t) {
+              const n = t.replace(/0/g, "o").replace(/1/g, "l").replace(/3/g, "e").replace(/5/g, "s");
+              return lung ? (t.indexOf(brand) !== -1 || n.indexOf(brand) !== -1) : (t === brand || n === brand);
+            });
+            if (potrivit) { brandGasit = brand; break; }
+          }
+        }
+        if (brandGasit) {
+          adauga(sec, "pericol", "Imită un nume cunoscut: „" + brandGasit + "”", "Adresa conține numele unei firme cunoscute, dar nu este site-ul ei oficial. Așa arată de obicei site-urile false. Intră pe site-ul firmei scriind tu adresa oficială în browser.");
+        }
+
+        // 9. Cuvinte de escrocherie
+        const cuvinteAdresa = cuvinteDin(host + " " + url.pathname);
+        const gasite = [];
+        CUVINTE_ESCROCHERIE.forEach(function (c) {
+          if (cuvinteAdresa.indexOf(c) !== -1 && gasite.indexOf(c) === -1) gasite.push(c);
+        });
+        if (gasite.length >= 2) {
+          adauga(sec, "atentie", "Cuvinte tipice escrocheriilor în adresă", "Am găsit: " + gasite.join(", ") + ". Mesajele care cer să te „conectezi”, să „verifici contul” sau care promit premii sunt des folosite la phishing.");
+        }
+
+        // 10. Port neobișnuit
+        if (url.port) {
+          adauga(sec, "atentie", "Port neobișnuit (" + url.port + ")", "Site-urile obișnuite nu au nevoie să scrie un port în adresă.");
+        }
+
+        // 11. Redirecționare ascunsă
+        let redirectionare = false;
+        url.searchParams.forEach(function (valoare, cheie) {
+          if (PARAMETRI_REDIRECTIONARE.test(cheie) && /^(https?:)?\/\//i.test(valoare)) redirectionare = true;
+        });
+        if (redirectionare) {
+          adauga(sec, "atentie", "Te poate trimite pe alt site", "Adresa conține în interior o altă adresă, la care ești redirecționat după ce o deschizi.");
+        }
+
+        // 12. Fișier de descărcat
+        const ext = (url.pathname.split(".").pop() || "").toLowerCase();
+        if (url.pathname.indexOf(".") !== -1 && EXTENSII_PERICULOASE.indexOf(ext) !== -1) {
+          adauga(sec, "pericol", "Linkul descarcă un program (." + ext + ")", "Programele descărcate din linkuri primite pe mesaje pot conține viruși. Nu le deschide.");
+        } else if (url.pathname.indexOf(".") !== -1 && EXTENSII_ATENTIE.indexOf(ext) !== -1) {
+          adauga(sec, "atentie", "Linkul descarcă o arhivă sau un fișier (." + ext + ")", "Arhivele sunt folosite des pentru a ascunde fișiere periculoase. Descarcă doar dacă ești sigur de sursă.");
+        }
+
+        // 13. Link foarte lung sau cu multe coduri
+        const coduri = (l.raw.match(/%[0-9a-f]{2}/gi) || []).length;
+        if (l.raw.length >= 200 || coduri > 8) {
+          adauga(sec, "atentie", "Link foarte lung sau plin de coduri", "Linkurile foarte încărcate pot ascunde destinația reală.");
+        }
+
+        let puncte = 0;
+        sec.forEach(function (x) {
+          if (x.nivel === "pericol") puncte += 3;
+          else if (x.nivel === "atentie") puncte += 1;
+        });
+
+        if (puncte === 0) {
+          adauga(sec, "ok", "Nu am găsit semne tipice de escrocherie în adresă", "Asta nu garantează că pagina este sigură, dar adresa nu pare făcută să te păcălească.");
+        }
+
+        const nivel = puncte >= 3 ? "pericol" : (puncte >= 1 ? "atentie" : "sigur");
+
+        // Informația: ce fel de sursă este
+        const cunoscuta = inLista(host, SURSE_CUNOSCUTE);
+        if (cunoscuta) {
+          adauga(inf, "ok", "Sursă cunoscută", "Este domeniul unei instituții sau al unei agenții de presă pe care o avem în listă. Verifică totuși data articolului și contextul.");
+        } else if (inLista(host, PLATFORME)) {
+          adauga(inf, "info", "Platformă unde oricine poate publica", "Pe blogurile și rețelele sociale poate scrie oricine. Caută sursa originală a informației.");
+        } else {
+          adauga(inf, "info", "Sursă pe care nu o avem în listă", "Asta nu înseamnă că este falsă. Caută cine deține site-ul, cine este autorul și dacă și alte surse spun același lucru.");
+        }
+
+        // Titluri făcute să șocheze
+        const cuvinteSoc = [];
+        cuvinteDin(url.pathname).forEach(function (c) {
+          if (CUVINTE_SOC.indexOf(c) !== -1 && cuvinteSoc.indexOf(c) === -1) cuvinteSoc.push(c);
+        });
+        if (cuvinteSoc.length >= 2) {
+          adauga(inf, "atentie", "Titlul din adresă pare făcut să șocheze", "Cuvinte găsite: " + cuvinteSoc.join(", ") + ". Știrile false folosesc des titluri care te sperie sau te enervează.");
+        } else if (cuvinteSoc.length === 1) {
+          adauga(inf, "info", "Un cuvânt tipic titlurilor care șochează", "Cuvânt găsit: " + cuvinteSoc[0] + ". Poate fi o coincidență, dar citește cu atenție.");
+        }
+
+        adauga(inf, "info", "Textul paginii nu poate fi citit de aici", "Din motive de siguranță, browserul nu ne lasă să citim conținutul altui site. De aceea îți dăm mai jos pașii prin care poți verifica tu informația.");
+
+        return {
+          tip: "link",
+          adresa: url.href,
+          host: host,
+          nivel: nivel,
+          securitate: sec,
+          informatie: inf,
+          titlu: titluDinUrl(url),
+          cunoscuta: cunoscuta
+        };
+      }
+
+      /* ====== Afișarea rezultatului ====== */
+
+      const camp = document.getElementById("cautare");
+      const butonCautare = document.getElementById("buton-cautare");
+      const zona = document.getElementById("rezultat-link");
+
+      const PASI_INFORMATIE = [
+        "Caută titlul sau afirmația și vezi dacă o confirmă și alte surse de încredere, nu doar site-uri necunoscute.",
+        "Verifică cine a scris articolul, când a apărut și dacă indică de unde vin datele (un studiu, o instituție, un document).",
+        "Dacă ai o poză sau un clip, caută-l ca imagine (căutare inversă) ca să vezi dacă este vechi sau luat din alt context.",
+        "Fii atent la titlurile care te sperie sau te enervează. Așa se răspândesc cel mai repede știrile false.",
+        "Dacă nu poți confirma informația, nu o trimite mai departe."
+      ];
+
+      function el(tag, clasa, text) {
+        const e = document.createElement(tag);
+        if (clasa) e.className = clasa;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+
+      function legatura(text, href) {
+        const a = el("a", "", text);
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        return a;
+      }
+
+      function listaVerificari(verificari) {
+        const ul = el("ul", "verificari");
+        const simboluri = { ok: "✓", atentie: "!", pericol: "✗", info: "i" };
+        const etichete = { ok: "În regulă: ", atentie: "Atenție: ", pericol: "Pericol: ", info: "De știut: " };
+        verificari.slice().sort(function (a, b) { return ORDINE_NIVEL[a.nivel] - ORDINE_NIVEL[b.nivel]; }).forEach(function (v) {
+          const li = el("li", "nivel-" + v.nivel);
+          li.appendChild(el("span", "semn", simboluri[v.nivel]));
+          const text = el("div", "text-verificare");
+          const titlu = el("strong");
+          titlu.appendChild(el("span", "sr", etichete[v.nivel]));
+          titlu.appendChild(document.createTextNode(v.titlu));
+          text.appendChild(titlu);
+          text.appendChild(el("span", "detaliu", v.detaliu));
+          li.appendChild(text);
+          ul.appendChild(li);
+        });
+        return ul;
+      }
+
+      function verdict(nivel) {
+        const texte = {
+          sigur: ["Nu am găsit semnale de alarmă", "Adresa pare obișnuită. Asta nu este o garanție: citește și partea despre informație."],
+          atentie: ["Fii atent", "Am găsit semne care apar des la site-uri false sau înșelătoare. Nu introduce parole, date personale sau date de card."],
+          pericol: ["Posibil periculos", "Nu deschide linkul și nu introduce nicio dată. Șterge mesajul și, dacă este cazul, raportează-l."]
+        };
+        const d = el("div", "verdict " + nivel);
+        d.appendChild(el("h2", "", texte[nivel][0]));
+        d.appendChild(el("p", "", texte[nivel][1]));
+        return d;
+      }
+
+      function grup(titlu, nota) {
+        const g = el("section", "grup");
+        g.appendChild(el("h3", "", titlu));
+        if (nota) g.appendChild(el("p", "nota", nota));
+        return g;
+      }
+
+      function instrumente(linkuri) {
+        const d = el("div", "instrumente");
+        linkuri.forEach(function (x) { d.appendChild(legatura(x[0], x[1])); });
+        return d;
+      }
+
+      function afiseaza() {
+        zona.hidden = false;
+        zona.focus({ preventScroll: true });
+        zona.scrollIntoView({ block: "start" });
+      }
+
+      function mesaj(titlu, text) {
+        zona.replaceChildren();
+        const d = el("div", "verdict atentie");
+        d.appendChild(el("h2", "", titlu));
+        d.appendChild(el("p", "", text));
+        zona.appendChild(d);
+        afiseaza();
+      }
+
+      function arataText(text) {
+        zona.replaceChildren();
+        const d = el("div", "verdict sigur");
+        d.appendChild(el("h2", "", "Ai scris un text, nu un link"));
+        d.appendChild(el("p", "", "Putem verifica adrese de site-uri. Pentru o afirmație sau un titlu de știre, caută-l în bazele de date ale verificatorilor de fapte. Dacă vrei să verifici un site, lipește adresa lui completă."));
+        zona.appendChild(d);
+
+        const g = grup("Caută afirmația la cei care verifică informații", "Butoanele deschid alte site-uri și le trimit textul scris de tine.");
+        g.appendChild(instrumente([
+          ["Google Fact Check Explorer", "https://toolbox.google.com/factcheck/explorer/search/" + encodeURIComponent(text)],
+          ["Factual.ro", "https://www.factual.ro/"],
+          ["Veridica.ro", "https://www.veridica.ro/"]
+        ]));
+        zona.appendChild(g);
+
+        const g2 = grup("Verifică și tu");
+        const ul = el("ul", "pasi-simpli");
+        PASI_INFORMATIE.forEach(function (p) { ul.appendChild(el("li", "", p)); });
+        g2.appendChild(ul);
+        zona.appendChild(g2);
+        afiseaza();
+      }
+
+      function verifica() {
+        const intrare = camp.value.trim();
+        if (!intrare) {
+          mesaj("Nu ai scris nimic", "Lipește un link în bara de mai sus și apasă „Verifică”.");
+          return;
+        }
+
+        const l = recunoasteLink(intrare);
+        if (!l) {
+          arataText(intrare);
+          return;
+        }
+
+        const r = analizeaza(l);
+        if (r.tip === "invalid") {
+          mesaj("Linkul nu pare valid", "Copiază din nou adresa completă, de la început (http:// sau https://) până la sfârșit, și încearcă din nou.");
+          return;
+        }
+
+        zona.replaceChildren();
+        zona.appendChild(verdict(r.nivel));
+
+        const adresa = el("p", "adresa");
+        adresa.appendChild(el("span", "", "Adresă analizată: "));
+        adresa.appendChild(el("code", "", r.adresa));
+        zona.appendChild(adresa);
+
+        const g1 = grup("1. Siguranța site-ului", "Ce am găsit uitându-ne la adresă, pentru calculatorul sau telefonul tău.");
+        g1.appendChild(listaVerificari(r.securitate));
+        zona.appendChild(g1);
+
+        if (r.informatie.length) {
+          const g2 = grup("2. Corectitudinea informației", "Nu putem spune singuri dacă informația este adevărată. Iată ce am observat și cum poți afla mai departe.");
+          g2.appendChild(listaVerificari(r.informatie));
+          g2.appendChild(el("h4", "", "Verifică și tu"));
+          const ul = el("ul", "pasi-simpli");
+          PASI_INFORMATIE.forEach(function (p) { ul.appendChild(el("li", "", p)); });
+          g2.appendChild(ul);
+          zona.appendChild(g2);
+
+          const enc = encodeURIComponent(r.adresa);
+          const g3 = grup("3. Verifică la surse externe", "Butoanele deschid alte site-uri și le trimit adresa.");
+          g3.appendChild(instrumente([
+            ["Google Safe Browsing", "https://transparencyreport.google.com/safe-browsing/search?url=" + enc],
+            ["VirusTotal", "https://www.virustotal.com/gui/search/" + enc],
+            ["Google Fact Check Explorer", "https://toolbox.google.com/factcheck/explorer/search/" + encodeURIComponent(r.titlu)],
+            ["Factual.ro", "https://www.factual.ro/"],
+            ["Veridica.ro", "https://www.veridica.ro/"],
+            ["Istoricul paginii (Archive.org)", "https://web.archive.org/web/*/" + r.adresa]
+          ]));
+          zona.appendChild(g3);
+        }
+
+        if (r.nivel !== "sigur") {
+          const p = el("p", "raporteaza");
+          p.appendChild(document.createTextNode("Ai primit linkul într-un mesaj suspect? "));
+          const a = el("a", "", "Vezi cum îl raportezi");
+          a.href = "raporteaza.html";
+          p.appendChild(a);
+          p.appendChild(document.createTextNode("."));
+          zona.appendChild(p);
+        }
+
+        afiseaza();
+      }
+
+      butonCautare.addEventListener("click", verifica);
+      camp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") verifica();
+      });
+
+      document.querySelectorAll("[data-exemplu]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          camp.value = b.getAttribute("data-exemplu");
+          verifica();
+        });
+      });
+    </script>
 
   </main>
 
