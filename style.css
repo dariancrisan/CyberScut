@@ -1,12 +1,29 @@
+/* ---------- Paleta "hacker" ---------- */
+:root {
+  --fundal: #060b09;        /* negru-verzui, ca un terminal */
+  --panou: #0c1713;         /* panouri / casete */
+  --hover: #12281f;         /* hover discret */
+  --linie: #12a06a;         /* borduri */
+  --linie-slaba: #17382a;   /* separatoare */
+  --text: #c8f7dc;          /* text principal, verde foarte deschis */
+  --neon: #00ff9c;          /* verde neon: titluri, accente */
+  --neon-hover: #5dffc0;
+  --cyan: #19d3ff;          /* accent secundar */
+  --atentie: #ffb020;       /* chihlimbar */
+  --pericol: #ff3b5c;       /* roșu */
+  --pericol-fundal: #2a0a12;
+  --pe-neon: #04110b;       /* text închis pe fundal neon */
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background-color: #ffffff;
-  color: #000000;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fundal);
+  color: var(--text);
+  font-family: "Courier New", Consolas, "Lucida Console", monospace;
   display: flex;
   min-height: 100vh;
 }
@@ -16,8 +33,8 @@ body {
   width: 220px;
   flex-shrink: 0;
   padding: 20px;
-  border-right: 1px solid #000000;
-  background-color: #ffffff;
+  border-right: 1px solid var(--linie);
+  background-color: #070f0b;
 }
 
 #logo {
@@ -25,10 +42,25 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #000000;
+  color: var(--neon);
   font-size: 22px;
   font-weight: bold;
   margin-bottom: 30px;
+  text-shadow: 0 0 8px rgba(0, 255, 156, 0.55);
+}
+
+/* Logo-ul SVG din fiecare pagină își ia culorile de aici */
+#logo svg path {
+  fill: var(--neon);
+}
+
+#logo svg circle,
+#logo svg rect {
+  fill: var(--fundal);
+}
+
+#logo svg {
+  filter: drop-shadow(0 0 5px rgba(0, 255, 156, 0.6));
 }
 
 #meniu ul {
@@ -47,27 +79,35 @@ body {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #000000;
-  border-bottom: 1px solid #000000;
+  color: var(--cyan);
+  border-bottom: 1px solid var(--linie-slaba);
   padding-bottom: 4px;
+}
+
+#meniu h2::before {
+  content: "// ";
+  opacity: 0.7;
 }
 
 #meniu a {
   display: block;
   padding: 10px 14px;
-  color: #000000;
+  color: var(--text);
   text-decoration: none;
   font-size: 16px;
   border-radius: 6px;
 }
 
 #meniu a:hover {
-  background-color: #eeeeee;
+  background-color: var(--hover);
+  color: var(--neon);
 }
 
 #meniu a.activ {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--neon);
+  color: var(--pe-neon);
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(0, 255, 156, 0.45);
 }
 
 /* ---------- Conținut principal ---------- */
@@ -82,6 +122,34 @@ body {
   margin-bottom: 20px;
 }
 
+#titlu h1 {
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(0, 255, 156, 0.5);
+}
+
+#titlu h1::before {
+  content: "> ";
+  color: var(--cyan);
+}
+
+#titlu h1::after {
+  content: "_";
+  color: var(--cyan);
+  animation: clipire 1s steps(1) infinite;
+}
+
+@keyframes clipire {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #titlu h1::after {
+    animation: none;
+  }
+}
+
 #bara-cautare {
   display: flex;
   justify-content: center;
@@ -91,30 +159,35 @@ body {
 }
 
 #cautare:focus {
-  box-shadow: 0 0 0 3px #000000;
+  box-shadow: 0 0 0 3px var(--neon);
 }
 
 #cautare {
   flex: 1;
   padding: 10px 14px;
   font-size: 16px;
-  border: 1px solid #000000;
+  font-family: inherit;
+  border: 1px solid var(--linie);
   border-radius: 20px;
   outline: none;
-  color: #000000;
-  background-color: #ffffff;
+  color: var(--neon);
+  background-color: var(--panou);
+  caret-color: var(--neon);
+}
+
+#cautare::placeholder {
+  color: #5f9a82;
 }
 
 #buton-cautare {
   border: none;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--neon);
+  color: var(--pe-neon);
   cursor: pointer;
-}
-
-#buton-cautare {
   padding: 10px 18px;
   font-size: 16px;
+  font-weight: bold;
+  font-family: inherit;
   border-radius: 20px;
 }
 
@@ -132,10 +205,11 @@ body {
 
 .in-curand {
   font-style: italic;
+  color: var(--atentie);
 }
 
 #buton-cautare:hover {
-  background-color: #333333;
+  background-color: var(--neon-hover);
 }
 
 /* ---------- Quiz ---------- */
@@ -150,12 +224,14 @@ body {
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 10px;
+  color: var(--cyan);
 }
 
 #quiz h2 {
   font-size: 22px;
   line-height: 1.4;
   margin: 0 0 20px;
+  color: var(--neon);
 }
 
 #optiuni {
@@ -171,38 +247,43 @@ body {
   font-size: 16px;
   line-height: 1.4;
   font-family: inherit;
-  color: #000000;
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  color: var(--text);
+  background-color: var(--panou);
+  border: 2px solid var(--linie);
   border-radius: 8px;
   cursor: pointer;
 }
 
 .optiune:hover:not(:disabled) {
-  background-color: #eeeeee;
+  background-color: var(--hover);
+  border-color: var(--neon);
 }
 
 .optiune:disabled {
   cursor: default;
-  color: #000000;
+  color: var(--text);
 }
 
 .optiune.corect {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--neon);
+  border-color: var(--neon);
+  color: var(--pe-neon);
   font-weight: bold;
 }
 
 .optiune.gresit {
   border-style: dashed;
+  border-color: var(--pericol);
+  color: var(--pericol);
+  background-color: var(--pericol-fundal);
   text-decoration: line-through;
 }
 
 #explicatie {
   margin-top: 20px;
   padding: 14px 16px;
-  border-left: 5px solid #000000;
-  background-color: #f2f2f2;
+  border-left: 5px solid var(--cyan);
+  background-color: var(--panou);
   line-height: 1.5;
 }
 
@@ -215,14 +296,14 @@ body {
   font-family: inherit;
   border: none;
   border-radius: 8px;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--neon);
+  color: var(--pe-neon);
   cursor: pointer;
 }
 
 #urmatoarea:hover,
 #reia:hover {
-  background-color: #333333;
+  background-color: var(--neon-hover);
 }
 
 #rezultat p {
@@ -232,7 +313,7 @@ body {
 
 /* ---------- Pagina Acasă: verificator de linkuri ---------- */
 :focus-visible {
-  outline: 3px solid #000000;
+  outline: 3px solid var(--cyan);
   outline-offset: 2px;
 }
 
@@ -258,15 +339,16 @@ body {
 .exemple button {
   font: inherit;
   padding: 6px 14px;
-  color: #000000;
-  background-color: #ffffff;
-  border: 1px solid #000000;
+  color: var(--neon);
+  background-color: var(--panou);
+  border: 1px solid var(--linie);
   border-radius: 16px;
   cursor: pointer;
 }
 
 .exemple button:hover {
-  background-color: #eeeeee;
+  background-color: var(--hover);
+  border-color: var(--neon);
 }
 
 #rezultat-link {
@@ -277,15 +359,16 @@ body {
 
 .verdict {
   padding: 18px 20px;
-  border: 3px solid #000000;
+  border: 3px solid var(--neon);
   border-radius: 10px;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--panou);
+  color: var(--text);
 }
 
 .verdict h2 {
   margin: 0 0 6px;
   font-size: 24px;
+  color: var(--neon);
 }
 
 .verdict p {
@@ -295,12 +378,22 @@ body {
 
 .verdict.atentie {
   border-style: dashed;
-  background-color: #f2f2f2;
+  border-color: var(--atentie);
+  background-color: #231a07;
+}
+
+.verdict.atentie h2 {
+  color: var(--atentie);
 }
 
 .verdict.pericol {
-  background-color: #000000;
-  color: #ffffff;
+  border-color: var(--pericol);
+  background-color: var(--pericol-fundal);
+  color: #ffd9e0;
+}
+
+.verdict.pericol h2 {
+  color: var(--pericol);
 }
 
 .adresa {
@@ -312,7 +405,8 @@ body {
 
 .adresa code {
   font-family: "Courier New", Courier, monospace;
-  background-color: #f2f2f2;
+  background-color: #000000;
+  color: var(--cyan);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -325,12 +419,14 @@ body {
   margin: 0;
   padding-bottom: 6px;
   font-size: 19px;
-  border-bottom: 2px solid #000000;
+  color: var(--cyan);
+  border-bottom: 2px solid var(--linie);
 }
 
 .grup h4 {
   margin: 20px 0 6px;
   font-size: 16px;
+  color: var(--neon);
 }
 
 .grup .nota {
@@ -349,7 +445,7 @@ body {
   display: flex;
   gap: 14px;
   padding: 12px 0;
-  border-bottom: 1px solid #cccccc;
+  border-bottom: 1px solid var(--linie-slaba);
   line-height: 1.45;
 }
 
@@ -357,7 +453,7 @@ body {
   flex: 0 0 28px;
   width: 28px;
   height: 28px;
-  border: 2px solid #000000;
+  border: 2px solid var(--linie);
   border-radius: 50%;
   text-align: center;
   font-weight: bold;
@@ -366,17 +462,21 @@ body {
 }
 
 .nivel-ok .semn {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--neon);
+  border-color: var(--neon);
+  color: var(--pe-neon);
 }
 
 .nivel-atentie .semn {
   border-style: dashed;
+  border-color: var(--atentie);
+  color: var(--atentie);
 }
 
 .nivel-pericol .semn {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--pericol);
+  border-color: var(--pericol);
+  color: #1a0006;
   border-radius: 4px;
 }
 
@@ -406,14 +506,14 @@ body {
   padding: 10px 14px;
   font-size: 15px;
   font-weight: bold;
-  color: #000000;
+  color: var(--cyan);
   text-decoration: none;
-  border: 2px solid #000000;
+  border: 2px solid var(--cyan);
   border-radius: 8px;
 }
 
 .instrumente a:hover {
-  background-color: #eeeeee;
+  background-color: var(--hover);
 }
 
 .raporteaza {
@@ -432,7 +532,8 @@ body {
   margin: 0 0 14px;
   padding-bottom: 6px;
   font-size: 22px;
-  border-bottom: 2px solid #000000;
+  color: var(--neon);
+  border-bottom: 2px solid var(--linie);
 }
 
 .sectiune p,
@@ -442,7 +543,7 @@ body {
 }
 
 .sectiune a {
-  color: #000000;
+  color: var(--cyan);
 }
 
 .pasi {
@@ -465,8 +566,8 @@ body {
   flex: 0 0 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--neon);
+  color: var(--pe-neon);
   text-align: center;
   font-weight: bold;
   line-height: 34px;
@@ -480,13 +581,15 @@ body {
 
 .coloana {
   padding: 16px 18px;
-  border: 2px solid #000000;
+  border: 2px solid var(--linie);
   border-radius: 8px;
+  background-color: var(--panou);
 }
 
 .coloana h3 {
   margin: 0 0 8px;
   font-size: 18px;
+  color: var(--cyan);
 }
 
 .coloana p {
@@ -499,8 +602,8 @@ body {
 }
 
 .legenda {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
@@ -528,17 +631,33 @@ body {
   display: block;
   padding: 8px 14px;
   text-decoration: none;
-  border: 1px solid #000000;
+  color: var(--neon);
+  border: 1px solid var(--linie);
   border-radius: 8px;
 }
 
 .linkuri-invatare a:hover {
-  background-color: #eeeeee;
+  background-color: var(--hover);
+  border-color: var(--neon);
 }
 
 @media (max-width: 700px) {
-  .doua-coloane {
+  .doua-coloane,
+  .legenda {
     grid-template-columns: 1fr;
+  }
+
+  .flux {
+    flex-direction: column;
+  }
+
+  .flux li:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -22px;
+    transform: translateX(-50%);
   }
 }
 
@@ -551,7 +670,7 @@ body {
   #bara-laterala {
     width: 100%;
     border-right: none;
-    border-bottom: 1px solid #000000;
+    border-bottom: 1px solid var(--linie);
   }
 
   #logo {
@@ -571,4 +690,62 @@ body {
   #meniu h2 {
     margin-top: 14px;
   }
+}
+
+/* ---------- Pagina Acasă: schemă pași ---------- */
+.flux {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 28px;
+}
+
+.flux li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  text-align: center;
+  border: 2px solid var(--linie);
+  border-radius: 8px;
+  background-color: var(--panou);
+}
+
+.flux li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cyan);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.flux .nr {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--neon);
+  color: var(--pe-neon);
+  font-weight: bold;
+  line-height: 34px;
+}
+
+.flux strong {
+  color: var(--neon);
+  font-size: 18px;
+}
+
+.flux span:last-child {
+  font-size: 15px;
+}
+
+.scurt {
+  margin: 0;
+  padding-left: 20px;
 }

@@ -62,7 +62,7 @@
     </div>
 
     <div id="continut">
-      <p>Ai primit un link pe WhatsApp, pe e-mail sau pe rețele sociale? Lipește-l mai sus și îți spunem dacă site-ul este sigur și dacă informația merită crezută.</p>
+      <p>Ai primit un link suspect? Lipește-l și vezi dacă e sigur.</p>
       <div class="exemple">
         <span>Încearcă un exemplu:</span>
         <button type="button" data-exemplu="https://www.dnsc.ro/citeste/sfaturi-de-securitate">Link obișnuit</button>
@@ -74,26 +74,11 @@
     <div id="rezultat-link" tabindex="-1" aria-live="polite" hidden></div>
 
     <section class="sectiune">
-      <h2>Cum folosești verificatorul</h2>
-      <ol class="pasi">
-        <li>
-          <div>
-            <strong>Copiază linkul.</strong>
-            Pe telefon ții apăsat pe link și alegi „Copiază”. Pe calculator dai click dreapta pe link și alegi „Copiază adresa linkului”. Nu deschide linkul dacă nu ești sigur.
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong>Lipește-l în bara de sus și apasă „Verifică”.</strong>
-            Dacă nu ai un link, poți scrie titlul unei știri și îți arătăm unde o poți verifica.
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong>Citește rezultatul.</strong>
-            Vezi ce semne de alarmă am găsit, ce înseamnă și ce poți face mai departe.
-          </div>
-        </li>
+      <h2>Cum funcționează</h2>
+      <ol class="flux">
+        <li><span class="nr">1</span><strong>Copiază</strong><span>linkul primit</span></li>
+        <li><span class="nr">2</span><strong>Lipește</strong><span>în bară și apasă „Verifică”</span></li>
+        <li><span class="nr">3</span><strong>Citește</strong><span>verdictul și sfaturile</span></li>
       </ol>
     </section>
 
@@ -101,54 +86,48 @@
       <h2>Ce verificăm</h2>
       <div class="doua-coloane">
         <div class="coloana">
-          <h3>Siguranța site-ului</h3>
-          <p>Pentru calculatorul sau telefonul tău:</p>
+          <h3>Site sigur?</h3>
           <ul>
-            <li>dacă adresa folosește conexiune criptată (HTTPS);</li>
-            <li>dacă imită numele unei bănci, al unui curier sau al unei rețele sociale;</li>
-            <li>dacă este o adresă scurtată sau are cifre în loc de nume;</li>
-            <li>dacă duce spre descărcarea unui fișier periculos;</li>
-            <li>dacă folosește cuvinte tipice escrocheriilor, precum „premiu”, „cont blocat” sau „verifică parola”.</li>
+            <li>conexiune HTTPS</li>
+            <li>imită o bancă sau un curier</li>
+            <li>adresă scurtată sau ciudată</li>
           </ul>
         </div>
         <div class="coloana">
-          <h3>Corectitudinea informației</h3>
-          <p>Pentru ca să nu crezi și să nu trimiți mai departe o știre falsă:</p>
+          <h3>Știre adevărată?</h3>
           <ul>
-            <li>ce fel de sursă este (instituție, presă, blog sau rețea socială);</li>
-            <li>dacă titlul din adresă pare făcut să șocheze;</li>
-            <li>îți dăm legături către site-uri de fact-checking;</li>
-            <li>îți arătăm pașii prin care poți confirma știrea singur.</li>
+            <li>tipul sursei</li>
+            <li>titlu făcut să șocheze</li>
+            <li>link spre fact-checking</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="sectiune">
-      <h2>Cum citești rezultatul</h2>
+      <h2>Rezultatul</h2>
       <div class="legenda">
         <div class="verdict mic sigur">
-          <strong>Nu am găsit semnale de alarmă</strong>
-          <span>Adresa arată obișnuit. Rămâi atent la conținutul paginii.</span>
+          <strong>Sigur</strong>
+          <span>Fără semne de alarmă</span>
         </div>
         <div class="verdict mic atentie">
-          <strong>Fii atent</strong>
-          <span>Există semne de întrebare. Nu introduce parole, date personale sau date de card.</span>
+          <strong>Atenție</strong>
+          <span>Nu da parole sau date</span>
         </div>
         <div class="verdict mic pericol">
-          <strong>Posibil periculos</strong>
-          <span>Nu deschide linkul. Șterge mesajul și, dacă este cazul, raportează-l.</span>
+          <strong>Pericol</strong>
+          <span>Nu deschide linkul</span>
         </div>
       </div>
     </section>
 
     <section class="sectiune">
-      <h2>Ce trebuie să știi</h2>
-      <ul>
-        <li>Adresa este analizată chiar în browserul tău, iar linkul nu este trimis către noi. Butoanele către servicii externe (Google, VirusTotal) deschid alte site-uri și le trimit adresa.</li>
-        <li>Niciun verificator nu este perfect. Un site nou poate fi periculos fără să aibă semne în adresă. Dacă ai dubii, nu intra pe el.</li>
-        <li>Nu putem citi textul unei pagini, așa că nu putem spune singuri dacă o informație este adevărată. Pentru asta primești surse și pași de verificare.</li>
-        <li>Ai primit ceva suspect? Mergi la pagina <a href="raporteaza.html">Raportează</a>.</li>
+      <h2>De reținut</h2>
+      <ul class="scurt">
+        <li>Verificarea se face în browserul tău, linkul nu ajunge la noi.</li>
+        <li>Niciun verificator nu e perfect: la dubii, nu intra.</li>
+        <li>Ai primit ceva suspect? <a href="raporteaza.html">Raportează</a>.</li>
       </ul>
     </section>
 
